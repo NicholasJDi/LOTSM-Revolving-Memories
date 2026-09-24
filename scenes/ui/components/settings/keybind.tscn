@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bc77xjlimjpqk"]
+
+[ext_resource type="Script" uid="uid://dpyslyqf24kf7" path="res://scripts/ui/components/settings/keybind.gd" id="1_tsqpm"]
+
+[node name="Keybind" type="FoldableContainer" unique_id=520291298]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+folded = true
+title = "Keybind"
+script = ExtResource("1_tsqpm")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1953607739]
+visible = false
+layout_mode = 2
+
+[node name="Bind" type="HBoxContainer" parent="VBoxContainer" unique_id=126502333]
+layout_mode = 2
+
+[node name="Rebind" type="Button" parent="VBoxContainer/Bind" unique_id=1278821236]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Key"
+alignment = 0
+
+[node name="Button" type="Button" parent="VBoxContainer/Bind" unique_id=495686601]
+layout_mode = 2
+text = "+"
