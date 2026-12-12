@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dn76afumlhupe" path="res://scripts/ui/menus/settings_menu.gd" id="1_80b2v"]
 [ext_resource type="Script" uid="uid://bj6yq6iv8gsvm" path="res://addons/idk/interactive_button.gd" id="1_p7ec8"]
-[ext_resource type="Script" uid="uid://dpyslyqf24kf7" path="res://scripts/ui/components/settings/keybind.gd" id="2_wmwh3"]
+[ext_resource type="Script" uid="uid://dpyslyqf24kf7" path="res://scripts/ui/elements/settings/action_binder.gd" id="2_wmwh3"]
 
 [sub_resource type="Animation" id="Animation_80b2v"]
 resource_name = "new_animation"
@@ -14,6 +14,9 @@ _data = {
 }
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_uvucp"]
+
+[sub_resource type="FoldableGroup" id="FoldableGroup_niji2"]
+allow_folding_all = true
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wmwh3"]
 
@@ -177,16 +180,30 @@ theme_override_styles/separator = SubResource("StyleBoxEmpty_uvucp")
 
 [node name="ActionBinder" type="FoldableContainer" parent="SubViewportContainer/SubViewport/TabContainer/Controls/MarginContainer/VBoxContainer" unique_id=1340112361]
 layout_mode = 2
+focus_neighbor_left = NodePath("../../../../../../../Buttons/Controls")
+focus_neighbor_top = NodePath("../../../../../../../Buttons/Controls")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../ActionBinder2")
+focus_next = NodePath("../ActionBinder2")
+focus_previous = NodePath("../../../../../../../Buttons/Controls")
 folded = true
 title = "test"
+foldable_group = SubResource("FoldableGroup_niji2")
 script = ExtResource("2_wmwh3")
 action = "test"
 metadata/_custom_type_script = "uid://dpyslyqf24kf7"
 
 [node name="ActionBinder2" type="FoldableContainer" parent="SubViewportContainer/SubViewport/TabContainer/Controls/MarginContainer/VBoxContainer" unique_id=672211693]
 layout_mode = 2
+focus_neighbor_left = NodePath("../../../../../../../Buttons/Controls")
+focus_neighbor_top = NodePath("../ActionBinder")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../../../../../../../Buttons/Controls")
+focus_next = NodePath("../../../../../../../Buttons/Controls")
+focus_previous = NodePath("../ActionBinder")
 folded = true
 title = "test2"
+foldable_group = SubResource("FoldableGroup_niji2")
 script = ExtResource("2_wmwh3")
 action = "test2"
 metadata/_custom_type_script = "uid://dpyslyqf24kf7"
@@ -238,6 +255,9 @@ layout_mode = 2
 size_flags_vertical = 3
 offset_transform_enabled = true
 offset_transform_visual_only = false
+focus_neighbor_left = NodePath(".")
+focus_neighbor_bottom = NodePath("../Graphics")
+focus_next = NodePath("../Graphics")
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 36
 theme_override_styles/normal = SubResource("StyleBoxEmpty_wmwh3")
@@ -274,6 +294,11 @@ layout_mode = 2
 size_flags_vertical = 3
 offset_transform_enabled = true
 offset_transform_visual_only = false
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../Gameplay")
+focus_neighbor_bottom = NodePath("../Controls")
+focus_next = NodePath("../Controls")
+focus_previous = NodePath("../Gameplay")
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 36
 theme_override_styles/normal = SubResource("StyleBoxEmpty_mqqf1")
@@ -310,6 +335,11 @@ layout_mode = 2
 size_flags_vertical = 3
 offset_transform_enabled = true
 offset_transform_visual_only = false
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../Graphics")
+focus_neighbor_bottom = NodePath("../Audio")
+focus_next = NodePath("../Audio")
+focus_previous = NodePath("../Graphics")
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 36
 theme_override_styles/normal = SubResource("StyleBoxEmpty_p8bxv")
@@ -346,6 +376,11 @@ layout_mode = 2
 size_flags_vertical = 3
 offset_transform_enabled = true
 offset_transform_visual_only = false
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../Controls")
+focus_neighbor_bottom = NodePath("../Back")
+focus_next = NodePath("../Back")
+focus_previous = NodePath("../Controls")
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 36
 theme_override_styles/normal = SubResource("StyleBoxEmpty_mimlw")
@@ -382,6 +417,9 @@ layout_mode = 2
 size_flags_vertical = 3
 offset_transform_enabled = true
 offset_transform_visual_only = false
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../Audio")
+focus_previous = NodePath("../Audio")
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 36
 theme_override_styles/normal = SubResource("StyleBoxEmpty_2bfj1")

@@ -15,8 +15,10 @@ func enter(selector: int) -> void:
 	buttons.show()
 	animation_player.play("new_animation")
 	await animation_player.animation_finished
-	if selector == 0: return
-	if selector > 0: selector -= 1
+	if selector == 0:
+		return
+	if selector > 0:
+		selector -= 1
 	var child := buttons.get_children()[selector] as InteractiveButton
 	child.grab_focus.call_deferred()
 

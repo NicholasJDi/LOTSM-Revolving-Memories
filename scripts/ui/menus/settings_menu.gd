@@ -17,8 +17,10 @@ func enter(selector: int) -> void:
 	show()
 	animation_player.play("new_animation")
 	await animation_player.animation_finished
-	if selector == 0: return
-	if selector > 0: selector -= 1
+	if selector == 0:
+		return
+	if selector > 0:
+		selector -= 1
 	var child := buttons.get_children()[selector] as InteractiveButton
 	child.grab_focus.call_deferred()
 
@@ -36,6 +38,7 @@ func _on_gameplay_pressed() -> void:
 	audio.button_pressed = false
 	gameplay.button_pressed = true
 	tab_container.current_tab = 0
+	_update_button_focus_settings()
 
 
 func _on_graphics_pressed() -> void:
@@ -44,6 +47,7 @@ func _on_graphics_pressed() -> void:
 	audio.button_pressed = false
 	graphics.button_pressed = true
 	tab_container.current_tab = 1
+	_update_button_focus_settings()
 
 
 func _on_controls_pressed() -> void:
@@ -52,6 +56,7 @@ func _on_controls_pressed() -> void:
 	audio.button_pressed = false
 	controls.button_pressed = true
 	tab_container.current_tab = 2
+	_update_button_focus_settings()
 
 
 func _on_audio_pressed() -> void:
@@ -60,6 +65,7 @@ func _on_audio_pressed() -> void:
 	controls.button_pressed = false
 	audio.button_pressed = true
 	tab_container.current_tab = 3
+	_update_button_focus_settings()
 
 
 func _on_back_pressed() -> void:
@@ -69,3 +75,17 @@ func _on_back_pressed() -> void:
 		parent_menu.enter(3)
 	else:
 		parent_menu.enter(0)
+
+func _update_button_focus_settings() -> void:
+	var control = tab_container.find_next_valid_focus()
+	if control:
+		var path := control.get_path()
+		gameplay.focus_neighbor_top = path
+		gameplay.focus_previous = path
+		gameplay.focus_neighbor_right = path
+		graphics.focus_neighbor_right = path
+		controls.focus_neighbor_right = path
+		audio.focus_neighbor_right = path
+		back.focus_neighbor_right = path
+		back.focus_next = path
+		back.focus_neighbor_bottom = path

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://w8spo5xnfgjt"
+path="res://.godot/imported/MI_SFX 06.mp3-395043cc900c83b871c49e7283711399.mp3str"
+
+[deps]
+
+source_file="res://assets/Sounds/SFX/coloralpha/MI_SFX 06.mp3"
+dest_files=["res://.godot/imported/MI_SFX 06.mp3-395043cc900c83b871c49e7283711399.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
